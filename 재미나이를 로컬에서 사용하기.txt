@@ -1,0 +1,48 @@
+재미나이를 로컬에서 사용하기
+1. https://ollama.com/download에서 OllamaSetup.exe 파일을 다운 받아 설치를 한다.
+
+2.  쉘에서 ollama run gemma3:4b 를 실행한다.
+> ollama run gemma3:4b 
+3. 실행이 되면 테스트를 해본다,
+>>> 안녕하세요.
+
+4. 주피터에서 실행해보자.
+!pip install -q langchain-ollama
+
+from langchain_ollama import ChatOllama
+llm = ChatOllama(
+    model="gemma3:4b",
+    temperature=0.7
+)
+response = llm.invoke("대한민국 수도는?")
+print(response.content)
+
+
+## 리눅스에서 재미나이 사용하기
+1.
+!apt-get update
+!apt-get install -y zstd
+!curl -fsSL https://ollama.com/install.sh | sh
+2.
+!ollama --version
+3.Ollama 서버 실행
+import subprocess
+import time
+subprocess.Popen(["ollama", "serve"])
+time.sleep(5)
+또는
+!nohup ollama serve >/dev/null 2>&1 &
+4. 모델 다운로드
+!ollama pull gemma3:4b
+5. Python 라이브러리 설치
+!pip install -q ollama
+6.LangChain에서 사용
+!pip install -q langchain-ollama
+
+from langchain_ollama import ChatOllama
+llm = ChatOllama(
+    model="gemma3:4b",
+    temperature=0.7
+)
+response = llm.invoke("대한민국 수도는?")
+print(response.content)
